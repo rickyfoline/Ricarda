@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ricarda de Oliveira, radiestesia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sereno, lento, convidativo; uma ideia por ecrã, muito ar.
+   IDEA: o fio de prumo entre o céu e a terra; o site comporta-se como um instrumento de radiestesia.
+   PICTURE: um pêndulo de cristal vivo, suspenso no céu noturno, que oscila com física real.
+   COLOUR and TYPE: noite violeta-índigo, linho para leitura, ouro velho só no fio; Cormorant Garamond + Manrope.
+   LAYOUT: hero centrado com o pêndulo a cair do topo; secções alternam noite e manhã ligadas por um fio dourado. */
+:root{color-scheme:dark;--night:#191433;--night2:#231c45;--deep:#100d22;--linen:#efe7d8;--paper:#f7f2e8;--ink:#221d33;--gold:#c9a45c;--gold2:#e3c98f;--amet:#8a76c9;--terra:#b5653f;--moss:#5e6b4e;--soft:#bdb4d6}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--night);color:var(--linen);font:16.5px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(40px,6.4vw,76px)}h2{font-size:clamp(32px,4.4vw,52px)}h3{font-size:26px}
+h1 em,h2 em{font-style:italic;color:var(--gold2)}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+.band{padding:clamp(56px,8vw,120px) max(5vw,18px);position:relative}
+.wrap{max-width:1180px;margin:0 auto}
+.lab{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;color:var(--gold);margin-bottom:10px;display:block}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;border:1px solid var(--gold);background:var(--gold);color:#1b1530;font:600 15px Manrope,sans-serif;text-decoration:none;cursor:pointer;transition:background .3s,color .3s}
+.btn:hover{background:var(--gold2)}
+.btn.ghost{background:transparent;color:var(--linen)}.btn.ghost:hover{background:rgba(201,164,92,.14)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:18px;padding:12px max(5vw,18px);background:linear-gradient(var(--deep),rgba(16,13,34,0));}
+.logo{display:flex;align-items:center;gap:10px;font:600 24px "Cormorant Garamond",serif;text-decoration:none;margin-right:auto}
+.logo svg{width:22px;height:30px}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{text-decoration:none;font-size:14.5px;padding:10px 12px;border-radius:999px;color:var(--soft)}
+.links a:hover{color:var(--linen);background:rgba(255,255,255,.06)}
+@media(max-width:760px){.links{display:none}}
+/* hero */
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding-top:90px;background:radial-gradient(120% 80% at 50% 0%,#2d2358 0%,var(--night) 55%,var(--deep) 100%);overflow:hidden}
+#sky{position:absolute;inset:0;width:100%;height:100%}
+.hero .fig{position:absolute;left:50%;top:0;width:min(420px,80vw);height:50svh;transform:translateX(-50%);touch-action:none;cursor:grab}
+.hero .fig svg{width:100%;height:100%;overflow:visible}
+.hero-copy{position:relative;margin-top:44svh;max-width:760px;pointer-events:none}
+.hero-copy p{margin:0 auto 26px;color:var(--soft);font-size:18px}
+.hero-copy .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;pointer-events:auto}
+.hint{position:absolute;top:calc(50svh + 6px);left:50%;transform:translateX(-50%);font-size:13px;color:var(--soft);opacity:.75}
+/* thread */
+.thread{position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(transparent,var(--gold) 20%,var(--gold) 80%,transparent);opacity:.35;transform-origin:top;transform:scaleY(var(--p,0))}
+/* morning */
+.morning{background:var(--paper);color:var(--ink)}
+.morning .lab{color:#8c6a2c}.morning h2 em{color:#7a5fae}
+.morning p{color:#3d3652}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,80px);align-items:center}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.pill-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding:0;list-style:none}
+.pill-list li{padding:8px 16px;border-radius:999px;background:#ebe2cf;font-size:14.5px;color:#3d3652}
+.portrait{margin:0 auto;width:min(340px,80vw);aspect-ratio:1;border-radius:50%;padding:12px;border:1px dashed #b08a43}.portrait img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.vesica{width:100%;max-width:440px;aspect-ratio:1;margin-inline:auto;display:block}
+/* practice */
+.practice{background:linear-gradient(var(--night),var(--night2))}
+.instrument{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center;margin-top:36px}
+@media(max-width:860px){.instrument{grid-template-columns:minmax(0,1fr)}}
+.steps{display:grid;gap:18px}
+.step{padding:22px;border-radius:22px;background:rgba(255,255,255,.04)}
+.step b{font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:600;color:var(--gold2);display:block;margin-bottom:4px}
+.breath{display:flex;align-items:center;gap:18px;margin-top:10px}
+.orb{width:64px;height:64px;border-radius:50%;flex:none;background:radial-gradient(circle at 40% 35%,var(--gold2),var(--amet) 70%);box-shadow:0 0 40px rgba(138,118,201,.5);transform:scale(.6);transition:transform 4s ease-in-out}
+#bstate{color:var(--soft);font-size:15px}
+input[type=text]{width:100%;min-height:50px;padding:0 18px;border-radius:14px;border:1px solid rgba(201,164,92,.45);background:rgba(0,0,0,.22);color:var(--linen);font:16px Manrope,sans-serif}
+input::placeholder{color:#8d84ab}
+.dial{position:relative;aspect-ratio:2/1.15;width:100%}
+.dial svg{position:absolute;inset:0;width:100%;height:100%}
+.answer{text-align:center;min-height:3.2em;font-family:"Cormorant Garamond",serif;font-size:26px;color:var(--gold2)}
+.note{font-size:13.5px;color:var(--soft);max-width:60ch}
+/* chart */
+.chartband{background:var(--deep)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.chips button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:transparent;color:var(--soft);font:500 14.5px Manrope,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{border-color:var(--gold);color:var(--linen);background:rgba(201,164,92,.12)}
+.reading{padding:24px;border-radius:22px;background:rgba(255,255,255,.04);min-height:150px}
+.reading h3{color:var(--gold2)}
+/* lineage */
+.lineage{background:var(--paper);color:var(--ink)}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 24px;margin-top:28px;scrollbar-width:thin}
+.card{flex:0 0 min(320px,82vw);scroll-snap-align:start;padding:26px;border-radius:24px;background:#fff;box-shadow:0 1px 0 #e4dac6,0 14px 30px -20px rgba(40,30,70,.35)}
+.card .yr{font:600 30px "Cormorant Garamond",serif;color:#7a5fae}
+.card h3{font-size:24px;margin:.2em 0 .4em}
+.card p{font-size:15px;color:#4a4360;margin:0}
+.ctrl{display:flex;gap:10px;justify-content:flex-end}
+.ctrl button{width:48px;height:48px;border-radius:50%;border:1px solid #cdbf9f;background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+/* course */
+.course{background:radial-gradient(90% 60% at 80% 10%,#2b2252,var(--night))}
+.mods{display:grid;gap:12px;margin-top:34px}
+details{border-radius:20px;background:rgba(255,255,255,.04);padding:4px 22px}
+summary{display:flex;align-items:center;gap:18px;min-height:76px;cursor:pointer;list-style:none;font:500 25px "Cormorant Garamond",serif}
+summary::-webkit-details-marker{display:none}
+summary svg{width:34px;height:34px;flex:none}
+summary small{margin-left:auto;font:400 14px Manrope,sans-serif;color:var(--soft);white-space:nowrap}
+details p{color:var(--soft);padding:0 0 18px 52px}
+.facts{display:flex;flex-wrap:wrap;gap:28px 48px;margin-top:40px}
+.facts div b{display:block;font:500 40px "Cormorant Garamond",serif;color:var(--gold2)}
+.facts div span{font-size:14px;color:var(--soft)}
+.sample{font-size:13px;color:#8d84ab;margin-top:18px}
+/* join */
+.join{background:var(--paper);color:var(--ink);text-align:center}
+.join form{display:flex;gap:10px;max-width:520px;margin:26px auto 0;flex-wrap:wrap;justify-content:center}
+.join input{flex:1 1 260px;min-height:50px;padding:0 18px;border-radius:999px;border:1px solid #cdbf9f;background:#fff;color:var(--ink);font:16px Manrope,sans-serif}
+.join p{margin-inline:auto;color:#3d3652}
+#ok{min-height:1.6em;margin-top:14px;color:#5e6b4e;font-weight:600}
+footer{background:var(--deep);color:var(--soft);font-size:14px;padding:40px max(5vw,18px)}
+footer .wrap{display:flex;gap:20px 40px;flex-wrap:wrap;justify-content:space-between}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.orb{transition:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Principal">
+  <a class="logo" href="#inicio"><svg viewBox="0 0 22 30" aria-hidden="true"><line x1="11" y1="0" x2="11" y2="12" stroke="#c9a45c"/><path d="M11 12 L18 19 L11 30 L4 19 Z" fill="none" stroke="#e3c98f" stroke-width="1.4"/></svg>Ricarda de Oliveira</a>
+  <div class="links"><a href="#o-que-e">O que é</a><a href="#pratica">Prática</a><a href="#grafico">Gráfico</a><a href="#ricarda">Ricarda</a><a href="#curso">Curso</a></div>
+  <a class="btn ghost" href="https://hotmart.com/pt-br/marketplace/produtos/cuidados-energeticos-para-sua-familia-e-sua-casa/E97762790N" style="min-height:44px">Quero o curso</a>
+</nav>
+
+<header class="hero band" id="inicio">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="fig" id="hfig" aria-label="Pêndulo interativo: arraste para o fazer oscilar">
+    <svg viewBox="-200 0 400 560" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
+      <defs>
+        <linearGradient id="cr" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f3e6ff"/><stop offset=".45" stop-color="#a48ee0"/><stop offset="1" stop-color="#4b3a8c"/></linearGradient>
+        <radialGradient id="glow"><stop offset="0" stop-color="#b9a5ff" stop-opacity=".55"/><stop offset="1" stop-color="#b9a5ff" stop-opacity="0"/></radialGradient>
+      </defs>
+      <g id="pend">
+        <line x1="0" y1="0" x2="0" y2="430" stroke="#c9a45c" stroke-width="1.2"/>
+        <circle cx="0" cy="430" r="7" fill="none" stroke="#e3c98f" stroke-width="1.5"/>
+        <circle cx="0" cy="480" r="80" fill="url(#glow)"/>
+        <path d="M0 437 L26 468 L0 540 L-26 468 Z" fill="url(#cr)"/>
+        <path d="M0 437 L26 468 L0 482 Z" fill="#fff" opacity=".45"/>
+        <path d="M0 482 L26 468 L0 540 Z" fill="#2b2058" opacity=".35"/>
+        <path d="M0 437 L26 468 L0 540 L-26 468 Z" fill="none" stroke="#e3c98f" stroke-width=".8" opacity=".8"/>
+      </g>
+    </svg>
+  </div>
+  <span class="hint">Arraste o cristal</span>
+  <div class="hero-copy">
+    <span class="lab">Radiestesia e cuidados energéticos</span>
+    <h1>Uma casa em equilíbrio começa por <em>escutar</em></h1>
+    <p>Com o pêndulo, os incensos e os cristais, a Ricarda de Oliveira ensina a perceber, limpar e proteger a energia da sua casa e da sua família, com calma e no seu ritmo.</p>
+    <div class="row"><a class="btn" href="#pratica">Começar a prática</a><a class="btn ghost" href="#curso">Conhecer o curso</a></div>
+  </div>
+</header>
+
+<section class="band morning" id="o-que-e">
+  <div class="wrap two">
+    <div>
+      <span class="lab">O que é</span>
+      <h2>Um fio entre o céu e a <em>terra</em></h2>
+      <p>A palavra vem do latim <i>radius</i> e do grego <i>aisthesis</i>, sensibilidade. Durante séculos, vedores procuraram água com varas e pêndulos; no início do século XX, padres e investigadores franceses deram-lhe nome e método.</p>
+      <p>Hoje praticamos a radiestesia como um caminho de autoconhecimento: um instrumento que torna visíveis os pequenos movimentos da intuição e do corpo. Não substitui o médico, o terapeuta nem o bom senso.</p>
+      <ul class="pill-list"><li>Pêndulo</li><li>Varas e forquilha</li><li>Gráficos radiestésicos</li><li>Geobiologia</li><li>Incensos</li><li>Cristais</li></ul>
+    </div>
+    <svg class="vesica" viewBox="0 0 400 400" aria-hidden="true">
+      <g fill="none" stroke="#b08a43" stroke-width="1.1">
+        <circle cx="160" cy="200" r="110"/><circle cx="240" cy="200" r="110"/>
+        <circle cx="200" cy="200" r="180" opacity=".35"/><circle cx="200" cy="200" r="150" stroke-dasharray="2 6" opacity=".6"/>
+        <line x1="200" y1="10" x2="200" y2="390" opacity=".5"/>
+      </g>
+      <path d="M200 105 Q245 200 200 295 Q155 200 200 105Z" fill="#7a5fae" opacity=".16"/>
+      <path d="M200 188 L214 204 L200 238 L186 204Z" fill="#7a5fae"/>
+      <circle cx="200" cy="40" r="5" fill="#b08a43"/>
+      <text x="200" y="376" text-anchor="middle" font-family="Cormorant Garamond" font-style="italic" font-size="18" fill="#8c6a2c">céu · corpo · terra</text>
+    </svg>
+  </div>
+</section>
+
+<section class="band practice" id="pratica">
+  <div class="wrap">
+    <span class="lab">Prática guiada</span>
+    <h2>Converse com o <em>pêndulo</em></h2>
+    <p style="color:var(--soft)">Um primeiro exercício de foco. Respire, formule uma pergunta clara de sim ou não, e observe para onde o fio se inclina.</p>
+    <div class="instrument">
+      <div class="steps">
+        <div class="step"><b>Respirar</b>Quatro tempos a inspirar, quatro segurando o ar, seis a expirar.
+          <div class="breath"><div class="orb" id="orb"></div><span id="bstate">Toque em começar</span></div>
+          <button class="btn ghost" id="bbtn" style="margin-top:14px">Começar a respiração</button>
+        </div>
+        <div class="step"><b>Perguntar</b>
+          <label for="q" class="note" style="display:block;margin-bottom:8px">Sua pergunta, em poucas palavras</label>
+          <input type="text" id="q" placeholder="Este é um bom momento para limpar a casa?" maxlength="120">
+          <button class="btn" id="ask" style="margin-top:14px">Soltar o pêndulo</button>
+        </div>
+      </div>
+      <div>
+        <div class="dial"><svg id="yn" viewBox="0 0 400 230" role="img" aria-label="Gráfico de sim e não"></svg></div>
+        <div class="answer" id="ans" aria-live="polite">O pêndulo aguarda.</div>
+        <p class="note">Nesta página o movimento é simulado ao acaso. Na mão, o pêndulo amplifica micro-movimentos involuntários (o efeito ideomotor); por isso ensinamos a usá-lo como espelho da atenção, não como oráculo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band chartband" id="grafico">
+  <div class="wrap instrument" style="margin-top:0">
+    <div>
+      <span class="lab">Gráfico radiestésico</span>
+      <h2>O semicírculo dos <em>centros</em></h2>
+      <p style="color:var(--soft)">Os gráficos em leque, herdados da escola francesa, dividem 180 graus em temas. Escolha um mapa e deixe o pêndulo varrer.</p>
+      <div class="chips" id="maps" role="group" aria-label="Escolher gráfico"></div>
+      <button class="btn" id="sweep">Medir</button>
+      <div class="reading" id="read" aria-live="polite" style="margin-top:22px"><h3>Aguardando</h3><p style="color:var(--soft);margin:0">O resultado aparece aqui, com uma sugestão de contemplação.</p></div>
+    </div>
+    <div class="dial"><svg id="fan" viewBox="0 0 400 230" role="img" aria-label="Gráfico radiestésico em leque"></svg></div>
+  </div>
+</section>
+
+<section class="band lineage" id="linhagem">
+  <div class="wrap">
+    <div style="display:flex;align-items:end;gap:20px;flex-wrap:wrap;justify-content:space-between">
+      <div><span class="lab">Linhagem</span><h2>Quem segurou o fio <em>antes</em></h2></div>
+      <div class="ctrl"><button id="prev" aria-label="Anterior">‹</button><button id="next" aria-label="Seguinte">›</button></div>
+    </div>
+    <div class="track" id="track" tabindex="0" aria-label="Linha do tempo"></div>
+  </div>
+</section>
+
+<section class="band morning" id="ricarda">
+  <div class="wrap two">
+    <figure class="portrait"><img src="img/ricarda.jpg" alt="Ricarda de Oliveira sorrindo, de vestido branco de renda" width="720" height="720"></figure>
+    <div>
+      <span class="lab">Quem ensina</span>
+      <h2>Ricarda de <em>Oliveira</em></h2>
+      <p>Radiestesista e criadora do curso <i>Cuidados Energéticos para sua Família e sua Casa</i>. Ensina a usar o pêndulo, os incensos e os cristais como rituais simples de cuidado no dia a dia.</p>
+      <p>Seu trabalho parte de uma ideia simples: cuidar da energia da casa é também cuidar de quem vive nela.</p>
+      <a class="btn" href="https://hotmart.com/pt-br/marketplace/produtos/cuidados-energeticos-para-sua-familia-e-sua-casa/E97762790N" style="margin-top:8px">Conhecer o curso</a>
+    </div>
+  </div>
+</section>
+
+<section class="band course" id="curso">
+  <div class="thread" id="thr" aria-hidden="true"></div>
+  <div class="wrap" style="position:relative">
+    <span class="lab">O curso</span>
+    <h2>Cuidados energéticos para sua família e sua <em>casa</em></h2>
+    <p style="color:var(--soft)">Um curso online em 10 aulas práticas para identificar desequilíbrios no lar e aprender métodos de limpeza e proteção com radiestesia, incensos e cristais.</p>
+    <div class="mods" id="mods"></div>
+    <div class="facts"><div><b>10</b><span>aulas práticas</span></div><div><b>3</b><span>ferramentas: pêndulo, incensos e cristais</span></div><div><b>100%</b><span>online, pela Hotmart</span></div></div>
+    <div class="row" style="margin-top:34px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="https://hotmart.com/pt-br/marketplace/produtos/cuidados-energeticos-para-sua-familia-e-sua-casa/E97762790N">Ver o curso na Hotmart</a></div>
+    <p class="sample">Os temas acima resumem a descrição do curso; os títulos de cada aula, o preço e a garantia ainda vão ser confirmados.</p>
+  </div>
+</section>
+
+<section class="band join" id="inscricao">
+  <div class="wrap">
+    <span class="lab">E-book gratuito</span>
+    <h2>O fio <em>invisível</em></h2>
+    <p>Um guia de seis páginas sobre o que é a radiestesia, a sua história, curiosidades, livros recomendados e uma primeira prática para fazer em casa. Deixe seu email para receber.</p>
+    <p><a href="https://claude.ai/artifact/NRbSg4oMuHSF78SsRkyMZL" style="color:#7a5fae">Ver uma prévia do e-book</a></p>
+    <form id="form"><input type="email" id="mail" required placeholder="seu email" aria-label="Email"><button class="btn" type="submit">Quero o e-book</button></form>
+    <div id="ok" aria-live="polite"></div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span style="font:600 22px 'Cormorant Garamond',serif;color:var(--linen)">Ricarda de Oliveira</span><span>A radiestesia é uma prática de bem-estar e autoconhecimento. Não faz diagnósticos nem substitui acompanhamento médico ou psicológico.</span></div></footer>
+
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s);
+
+/* céu */
+const sky = $('#sky'), sc = sky.getContext('2d'); let stars = [];
+const sizeSky = () => { const r = sky.getBoundingClientRect(); sky.width = r.width * devicePixelRatio; sky.height = r.height * devicePixelRatio;
+  stars = Array.from({length: Math.round(r.width * r.height / 5000)}, () => ({x: Math.random(), y: Math.random(), r: Math.random() * 1.3 + .2, p: Math.random() * 6})); };
+const skyRO = new ResizeObserver(() => { sizeSky(); if (reduce) drawSky(0); }); skyRO.observe(sky);
+const drawSky = t => { sc.clearRect(0, 0, sky.width, sky.height);
+  for (const s of stars) { sc.globalAlpha = .35 + .35 * Math.sin(t / 1400 + s.p); sc.fillStyle = '#efe7d8';
+    sc.beginPath(); sc.arc(s.x * sky.width, s.y * sky.height, s.r * devicePixelRatio, 0, 7); sc.fill(); } };
+
+/* pêndulo do hero */
+const pend = $('#pend'), hfig = $('#hfig');
+let th = .35, w = 0, drag = false;
+const angleFrom = e => { const r = hfig.getBoundingClientRect(); const x = e.clientX - (r.left + r.width / 2), y = e.clientY - r.top; return Math.max(-1.1, Math.min(1.1, Math.atan2(-x, y))); };
+hfig.addEventListener('pointerdown', e => { drag = true; hfig.setPointerCapture(e.pointerId); hfig.style.cursor = 'grabbing'; });
+hfig.addEventListener('pointermove', e => { if (drag) { const a = angleFrom(e); w = (a - th) * 8; th = a; } });
+const up = () => { drag = false; hfig.style.cursor = 'grab'; };
+hfig.addEventListener('pointerup', up); hfig.addEventListener('pointercancel', up);
+let last = performance.now();
+const loop = t => { const dt = Math.min(.033, (t - last) / 1000); last = t;
+  if (!drag) { w += (-9.2 * Math.sin(th) - .12 * w) * dt; th += w * dt; }
+  pend.setAttribute('transform', `rotate(${th * 57.3})`);
+  drawSky(t); if (!reduce) requestAnimationFrame(loop); };
+if (reduce) { th = 0; pend.setAttribute('transform', 'rotate(0)'); sizeSky(); drawSky(0); } else requestAnimationFrame(loop);
+
+/* fio dourado no scroll */
+const thr = $('#thr');
+addEventListener('scroll', () => { const r = thr.parentElement.getBoundingClientRect(); const p = Math.max(0, Math.min(1, (innerHeight - r.top) / (r.height + innerHeight * .2))); thr.style.setProperty('--p', p.toFixed(3)); }, {passive: true});
+
+/* leque genérico */
+const NS = 'http://www.w3.org/2000/svg', cx = 200, cy = 210, R = 180;
+const pt = (deg, r) => [cx - r * Math.cos(deg * Math.PI / 180), cy - r * Math.sin(deg * Math.PI / 180)];
+const drawFan = (svg, sectors) => {
+  const n = sectors.length, step = 180 / n; let h = '';
+  sectors.forEach((s, i) => { const a0 = i * step, a1 = (i + 1) * step, [x0, y0] = pt(a0, R), [x1, y1] = pt(a1, R), [lx, ly] = pt(a0 + step / 2, R * .74);
+    h += `<path d="M${cx} ${cy} L${x0} ${y0} A${R} ${R} 0 0 1 ${x1} ${y1}Z" fill="${s.c}" fill-opacity=".2" stroke="#c9a45c" stroke-opacity=".45"/>`;
+    h += `<text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" font-family="Manrope" font-size="${n > 5 ? 11.5 : 15}" fill="#efe7d8">${s.n}</text>`; });
+  for (let d = 0; d <= 180; d += 10) { const [a, b] = pt(d, R), [c, e] = pt(d, R + 8); h += `<line x1="${a}" y1="${b}" x2="${c}" y2="${e}" stroke="#c9a45c" stroke-opacity=".7"/>`; }
+  h += `<g class="needle"><line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy - R + 18}" stroke="#e3c98f" stroke-width="1.6"/><path d="M${cx} ${cy - R + 6} l7 10 -7 16 -7 -16z" fill="#a48ee0" stroke="#e3c98f" stroke-width=".8"/></g><circle cx="${cx}" cy="${cy}" r="6" fill="#c9a45c"/>`;
+  svg.innerHTML = h; return svg.querySelector('.needle'); };
+const swing = (needle, target, done) => { // alvo em graus 0..180 (0 = esquerda)
+  const rot = target - 90; if (reduce) { needle.setAttribute('transform', `rotate(${rot} ${cx} ${cy})`); done(); return; }
+  const t0 = performance.now(), A = 70;
+  const f = t => { const s = (t - t0) / 1000, a = rot + A * Math.exp(-s / .9) * Math.cos(s * 6.5);
+    needle.setAttribute('transform', `rotate(${a} ${cx} ${cy})`); if (s < 3.2) requestAnimationFrame(f); else { needle.setAttribute('transform', `rotate(${rot} ${cx} ${cy})`); done(); } };
+  requestAnimationFrame(f); };
+
+/* sim e não */
+const ynS = [{n: 'Não', c: '#b5653f'}, {n: 'Reformular', c: '#8a76c9'}, {n: 'Sim', c: '#5e6b4e'}];
+const ynN = drawFan($('#yn'), ynS); ynN.setAttribute('transform', `rotate(0 ${cx} ${cy})`);
+const ans = $('#ans'), ask = $('#ask'), q = $('#q');
+const said = {0: 'O fio inclina-se para o não.', 1: 'O pêndulo gira: talvez a pergunta precise de ser mais clara.', 2: 'O fio inclina-se para o sim.'};
+ask.addEventListener('click', () => { if (!q.value.trim()) { ans.textContent = 'Escreva primeiro uma pergunta.'; q.focus(); return; }
+  ask.disabled = true; ans.textContent = 'Em silêncio…'; const i = Math.floor(Math.random() * 3), tgt = i * 60 + 12 + Math.random() * 36;
+  swing(ynN, tgt, () => { ans.textContent = said[i]; ask.disabled = false; }); });
+
+/* respiração 4-4-6 */
+const orb = $('#orb'), bs = $('#bstate'), bb = $('#bbtn'); let bt = null;
+const phases = [['Inspire', 4000, 1], ['Segure', 4000, 1], ['Expire', 6000, .6]];
+const breathe = (k, cyc) => { if (cyc >= 3) { bs.textContent = 'Pronto. Faça sua pergunta.'; bb.disabled = false; return; }
+  const [label, ms, sc] = phases[k]; bs.textContent = `${label} (${ms / 1000})`; orb.style.transitionDuration = ms + 'ms'; orb.style.transform = `scale(${sc})`;
+  bt = setTimeout(() => breathe((k + 1) % 3, k === 2 ? cyc + 1 : cyc), ms); };
+bb.addEventListener('click', () => { clearTimeout(bt); bb.disabled = true; breathe(0, 0); });
+
+/* gráfico de temas */
+const maps = {
+  'Chakras': [['Raiz', '#c0392b', 'Segurança e enraizamento. Contemple os pés no chão durante três respirações.'], ['Sacro', '#d9822b', 'Criatividade e prazer. Note o que hoje lhe dá alegria simples.'], ['Plexo', '#d9b62b', 'Vontade e limites. Onde precisa de dizer um sim ou um não claro?'], ['Coração', '#5e8b4e', 'Afeto e perdão. Lembre-se de alguém com gratidão.'], ['Garganta', '#3f7fb5', 'Expressão. Há algo por dizer?'], ['Frontal', '#5b4fae', 'Intuição. Escreva a primeira imagem que surgir.'], ['Coroa', '#9b6fd0', 'Sentido e silêncio. Fique um minuto sem fazer nada.']],
+  'Elementos': [['Terra', '#8a6a3c', 'Corpo e matéria. Arrume um pequeno espaço à sua volta.'], ['Água', '#3f7fb5', 'Emoção e fluidez. Beba um copo de água com atenção.'], ['Ar', '#9fb3c8', 'Pensamento. Escreva três ideias sem as julgar.'], ['Fogo', '#c0592b', 'Ação. Escolha uma tarefa e comece-a agora.']],
+  'Casa': [['Entrada', '#b5653f', 'Limpe a porta e o tapete; acenda um incenso ao entrar.'], ['Sala', '#c9a45c', 'Abra as janelas e deixe o ar circular por dez minutos.'], ['Cozinha', '#5e6b4e', 'Organize um canto; um cristal perto da janela.'], ['Quartos', '#8a76c9', 'Troque a roupa de cama e reduza objetos ao lado da cama.'], ['Banheiro', '#3f7fb5', 'Limpeza simples e água corrente com intenção.']],
+  'Luas': [['Nova', '#5b4fae', 'Semear intenções. Escreva uma.'], ['Crescente', '#8a76c9', 'Construir. Dê um passo pequeno.'], ['Cheia', '#e3c98f', 'Celebrar o que já floresceu.'], ['Minguante', '#7a6a9c', 'Soltar. O que pode deixar ir?']]
+};
+let cur = 'Casa', fanN;
+const mapsEl = $('#maps'), read = $('#read'), sw = $('#sweep');
+const renderMap = () => { fanN = drawFan($('#fan'), maps[cur].map(([n, c]) => ({n, c})));
+  mapsEl.innerHTML = Object.keys(maps).map(k => `<button type="button" aria-pressed="${k === cur}" data-k="${k}">${k}</button>`).join(''); };
+mapsEl.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; cur = b.dataset.k; renderMap();
+  read.innerHTML = '<h3>Aguardando</h3><p style="color:var(--soft);margin:0">Toque em medir.</p>'; });
+sw.addEventListener('click', () => { const m = maps[cur], i = Math.floor(Math.random() * m.length), st = 180 / m.length; sw.disabled = true;
+  swing(fanN, i * st + st * (.25 + Math.random() * .5), () => { const h = document.createElement('h3'), p = document.createElement('p');
+    h.textContent = m[i][0]; p.textContent = m[i][2]; p.style.margin = 0; p.style.color = 'var(--soft)'; read.replaceChildren(h, p); sw.disabled = false; }); });
+renderMap();
+
+/* linhagem */
+const L = [['c. 1500 a.C.', 'Os vedores antigos', 'A tradição associa Moisés à procura de água no deserto; varas bifurcadas aparecem em gravuras de minas europeias do século XVI.'],
+  ['séc. XVI', 'Isabel I de Inglaterra', 'Traz vedores alemães para ajudar a encontrar estanho e cobre na Cornualha.'],
+  ['1866–1937', 'Abbé Alexis Mermet', 'Padre em Jussy, na Suíça. Escreve Comment J’opère e populariza o pêndulo com câmara para testemunho e o trabalho sobre mapas.'],
+  ['anos 1920', 'Abbé Bouly', 'Atribui-se-lhe o termo francês radiesthésie, que dá nome à disciplina.'],
+  ['início séc. XX', 'André Bovis', 'Cria o biômetro que leva o seu nome, uma régua de medição ainda usada nos cursos.'],
+  ['anos 1930', 'Chaumery e Bélizal', 'Desenvolvem o pêndulo universal e a teoria das ondas de forma, base dos gráficos.'],
+  ['séc. XX', 'Ernst Hartmann', 'Médico alemão que descreve a rede que leva o seu nome e a ideia de stress geopático.'],
+  ['hoje', 'Uma prática viva', 'Associações, livros em português e escolas mantêm o fio. A Ricarda leva esse fio para o cuidado da casa e da família.']];
+const track = $('#track');
+track.innerHTML = L.map(([y, n, d]) => `<article class="card"><div class="yr">${y}</div><h3>${n}</h3><p>${d}</p></article>`).join('');
+const go = dir => track.scrollBy({left: dir * (track.firstElementChild.offsetWidth + 18), behavior: reduce ? 'auto' : 'smooth'});
+$('#prev').onclick = () => go(-1); $('#next').onclick = () => go(1);
+track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { go(1); e.preventDefault(); } if (e.key === 'ArrowLeft') { go(-1); e.preventDefault(); } });
+
+/* módulos com fases da lua */
+const moon = k => { const d = ['M17 3a14 14 0 1 0 0 28a14 14 0 1 0 0-28z', 'M17 3a14 14 0 0 1 0 28a7 14 0 0 0 0-28z', 'M17 3a14 14 0 0 1 0 28a14 14 0 0 1 0-28z', 'M17 3a14 14 0 0 0 0 28a7 14 0 0 1 0-28z'][k];
+  return `<svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="14" fill="none" stroke="#c9a45c"/>${k ? `<path d="${d}" fill="#e3c98f"/>` : ''}</svg>`; };
+const M = [['Radiestesia · perceber', '', 'Usar o pêndulo para identificar desequilíbrios energéticos nos cômodos da casa e no clima da família.'],
+  ['Incensos · limpar', '', 'Rituais de limpeza dos ambientes: quando, onde e como usar cada incenso com intenção.'],
+  ['Cristais · proteger', '', 'Escolher, limpar e posicionar cristais para proteger e harmonizar a casa.'],
+  ['Família · cuidar', '', 'Rotinas simples para manter o lar em equilíbrio e envolver toda a família.']];
+$('#mods').innerHTML = M.map(([t, h, d], i) => `<details${i ? '' : ' open'}><summary>${moon(i)}<span>${t}</span><small>${h}</small></summary><p>${d}</p></details>`).join('');
+
+/* lista de espera */
+$('#form').addEventListener('submit', e => { e.preventDefault(); $('#ok').textContent = 'Obrigada! Nesta maquete o email ainda não é enviado nem guardado.'; e.target.reset(); });
+}
+</script>
+</body>
+</html>
